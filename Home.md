@@ -1,5 +1,5 @@
 # Coding-Challenge
-Note that I didn't fork the repository as that would make my code visible to anyone else wanting to do the challenge. I'm not sure if you prefer that the code is visible or not. I cloned and uploaded to a new repository, but could create a fork if necessary.
+I didn't fork the repository as that would make my code visible to everyone else, including people who wants to do the challenge. I cloned and uploaded to a new repository, but can create a fork if necessary.
 
 ## Challenge
 1. Added unit tests
@@ -16,7 +16,21 @@ The most significant refactoring was:
 
 ## Changes made
 I deliberately didn't want to do any changes to v1 cache, v2 config or any other code that defined the output as that would be a functional change, I did make one change however:
-* MockRemote did not return bic for Banco de espiritu santo only the name. This might have been an intentional error in the test, but as the API for v1 and v2 should be the same according to the README while, and not returning a bic would make v2 not meet the requirements. I fixed it in MockRemote so that the bic is returned. The code also works with the original MockRemote (though no 'id' is returned for that bank), and of course the tests that assume the correct id is returned would fail.
+* MockRemote did not return bic for "Banco de espiritu santo" only the name. This might have been an intentional error in the test, but as the API for v1 and v2 should be the same according to the README while, and not returning a bic would make v2 not meet the requirements. I fixed it in MockRemote so that the bic is returned. The code also works with the original MockRemote (though no 'id' is returned for that bank), and of course the tests that assume the correct id is returned would fail.
 
 ## Additonal functionality
 Normally I would be very hesitant to add functionality (change or add to scope), but since I haven't used Spark before I was curious to see how it handled parameters. So I added a simple filtering on id and name. It needs an exact match on id and a soft match on name (uses contains on the String). So http://localhost:8080/v1/banks/all?id=5678 returns "Credit Sweets", and http://localhost:8080/v2/banks/all?name=ban returns BES and RBB.
+
+## Deployment to Heroku
+I deployed the main application at Heroku:
+https://banklookup.herokuapp.com/v1/banks/all
+https://banklookup.herokuapp.com/v2/banks/all
+
+V1 uses the cached file as normal, while v2 uses a remote instance:
+https://banklookupremote.herokuapp.com/rbb
+https://banklookupremote.herokuapp.com/cs
+https://banklookupremote.herokuapp.com/bes
+
+V2 is just a copy of the original MockRemote (including 'null' as bic for "Banco de espiritu santo") in its own github repository and deployed as another app at Heroku. In order to connect the two, the v2 config file uses https://banklookupremote.herokuapp.com instead of localhost. In order to make the unit tests work I added the original v2 file as a test resource with the same name.
+
+Since they are deployed as free apps it will take a few seconds to spin them up, if they are unactive.
