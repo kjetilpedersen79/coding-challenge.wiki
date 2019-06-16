@@ -5,10 +5,10 @@ I didn't fork the repository as that would make my code visible to everyone else
 1. Added unit tests: The classes BanksCacheBasedTest and BanksRemoveCallsTest perform unit testing on BanksCacheBased and BanksRemoveCalls. Both inherit from an abstract test class called BanksLookupTest. The reasoning behind this is that the content of V1 and V2 should be the same, it's only the source that's different. So instead of writing the same tests for both these tests are implemented in an abstract class.
 
 2. Refactored existing code: The most significant refactoring were:
-** Changed BanksCacheBased and BanksRemoveCalls from using static methods and using public static fields. I felt that public static didn't encapsulate the functionality, so I made init() and handle() non-static as well as the cache and config property. The classes now needs to be instantiated.
-** Added SparkHandler interface, that is used both for BanksCacheBased and BanksRemoveCalls. The code for setting up handlers for a path was a bit repetitive so an interface makes it pretty clean.
-** Added BanksLookup as an abstract class BanksCacheBased and BanksRemoveCalls. Since v1 and v2 API should be the same it made sense to create a common handle() function, and only use separate code for reading from the source (cache or remote). This enabled the filtering functionality I added to be also shared by both.
-** Use of generic for map and cache (String values) in BanksCacheBased.
+* Changed BanksCacheBased and BanksRemoveCalls from using static methods and using public static fields. I felt that public static didn't encapsulate the functionality, so I made init() and handle() non-static as well as the cache and config property. The classes now needs to be instantiated.
+* Added SparkHandler interface, that is used both for BanksCacheBased and BanksRemoveCalls. The code for setting up handlers for a path was a bit repetitive so an interface makes it pretty clean.
+* Added BanksLookup as an abstract class BanksCacheBased and BanksRemoveCalls. Since v1 and v2 API should be the same it made sense to create a common handle() function, and only use separate code for reading from the source (cache or remote). This enabled the filtering functionality I added to be also shared by both.
+* Use of generic for map and cache (String values) in BanksCacheBased.
 
 3. Implementation of the BanksRemoteCalls.handle() function to complete v2 of the API. I used Apache Http client for connection and the MockRemote for testing.
 
