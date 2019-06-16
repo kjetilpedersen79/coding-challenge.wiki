@@ -21,13 +21,13 @@ Normally I would be very hesitant to add functionality (change or add to scope),
 
 ## Deployment to Heroku
 I deployed the main application at Heroku:
-https://banklookup.herokuapp.com/v1/banks/all
-https://banklookup.herokuapp.com/v2/banks/all
+* https://banklookup.herokuapp.com/v1/banks/all
+* https://banklookup.herokuapp.com/v2/banks/all
 
 V1 uses the cached file as normal, while v2 uses a remote instance:
-https://banklookupremote.herokuapp.com/rbb
-https://banklookupremote.herokuapp.com/cs
-https://banklookupremote.herokuapp.com/bes
+* https://banklookupremote.herokuapp.com/rbb
+* https://banklookupremote.herokuapp.com/cs
+* https://banklookupremote.herokuapp.com/bes
 
 V2 is just a copy of the original MockRemote (including 'null' as bic for "Banco de espiritu santo" to demonstrate that the code handles null values) in its own github repository and deployed as another app at Heroku. In order to connect the two, the v2 config file uses https://banklookupremote.herokuapp.com instead of localhost. In order to make the unit tests work I added the original v2 file as a test resource with the same name.
 
