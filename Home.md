@@ -10,11 +10,11 @@ I didn't fork the repository as that would make my code visible to everyone else
 * Added BanksLookup as an abstract class BanksCacheBased and BanksRemoveCalls. Since v1 and v2 API should be the same it made sense to create a common handle() function, and only use separate code for reading from the source (cache or remote). This enabled the filtering functionality I added to be also shared by both.
 * Use of generic for map and cache (String values) in BanksCacheBased.
 
-3. Implementation of the BanksRemoteCalls.handle() function to complete v2 of the API. I used Apache Http client for connection and the MockRemote for testing.
+3. Implementation of the BanksRemoteCalls.handle() function to complete v2 of the API. I used Apache Http client for connection and MockRemote for unit test of BanksRemoteCalls.
 
 ## Changes made
-I deliberately didn't want to do any changes to v1 cache, v2 config or any other code that defined the output as that would be a functional change, I did make one change however:
-* MockRemote did not return bic for "Banco de espiritu santo" only the name. This might have been an intentional error in the test, but as the API for v1 and v2 should be the same according to the README while, and not returning a bic would make v2 not meet the requirements. I fixed it in MockRemote so that the bic is returned. The code also works with the original MockRemote (though no 'id' is returned for that bank), and of course the tests that assume the correct id is returned would fail.
+I deliberately didn't want to do any changes to the API, as that would be a functional change, but I did make one change however:
+* MockRemote did not return bic for "Banco de espiritu santo" only the name. This might have been an intentional error in the test, but as the API for v1 and v2 should be the same according to the README while, not returning a bic would make v2 not meet the requirements. I changed MockRemote so that bic 9870 is returned. The code would works with the original MockRemote (though no 'id' is returned for that bank).
 
 ## Additonal functionality
 Normally I would be very hesitant to add functionality (change or add to scope), but since I haven't used Spark before I was curious to see how it handled parameters. So I added a simple filtering on id and name. It needs an exact match on id and a soft match on name (uses contains on the String). So http://localhost:8080/v1/banks/all?id=5678 returns "Credit Sweets", and http://localhost:8080/v2/banks/all?name=ban returns BES and RBB.
@@ -29,6 +29,6 @@ https://banklookupremote.herokuapp.com/rbb
 https://banklookupremote.herokuapp.com/cs
 https://banklookupremote.herokuapp.com/bes
 
-V2 is just a copy of the original MockRemote (including 'null' as bic for "Banco de espiritu santo") in its own github repository and deployed as another app at Heroku. In order to connect the two, the v2 config file uses https://banklookupremote.herokuapp.com instead of localhost. In order to make the unit tests work I added the original v2 file as a test resource with the same name.
+V2 is just a copy of the original MockRemote (including 'null' as bic for "Banco de espiritu santo" to demonstrate that the code handles null values) in its own github repository and deployed as another app at Heroku. In order to connect the two, the v2 config file uses https://banklookupremote.herokuapp.com instead of localhost. In order to make the unit tests work I added the original v2 file as a test resource with the same name.
 
-Since they are deployed as free apps it will take a few seconds to spin them up, if they are unactive.
+Since they are deployed as free apps it will take a few seconds to spin them up, if they are inactive.
